@@ -27,11 +27,48 @@ seed-app/
 - **From `seed-frontend/`**: `front-orchestrator` is the entry point (full TDD pipeline).
 - **From `seed-backend/`**: `jarvis` is the entry point (spec → plan → execute → QA).
 
+## Git — Monorepo con submodules
+
+`seed-app` es el repo umbrella. Cada subrepo mantiene su propio historial y su propio remote en GitHub.
+
+| Subrepo | Remote | Branch |
+|---|---|---|
+| `seed-frontend/` | https://github.com/andybolano/seed-frontend.git | `main` |
+| `seed-backend/` | https://github.com/andybolano/seed-backend.git | `main` |
+
+### Clonar por primera vez
+```bash
+git clone --recurse-submodules https://github.com/andybolano/seed-app.git
+```
+
+### Si ya clonaste sin submodules
+```bash
+git submodule update --init --recursive
+```
+
+### Actualizar submodulos al último commit
+```bash
+git submodule update --remote
+```
+
+### Commitear cambios en un subrepo
+```bash
+# Trabajar dentro del subrepo normalmente
+cd seed-frontend        # o seed-backend
+git add . && git commit -m "..." && git push
+
+# Luego actualizar el puntero en el repo raíz
+cd ..
+git add seed-frontend   # o seed-backend
+git commit -m "chore: bump seed-frontend to latest"
+git push
+```
+
 ## Shared conventions
 
 | Convention | Value |
 |---|---|
 | Feature naming | kebab-case, identical in both repos |
 | API source of truth | Backend spec (`docs/feature-{slug}/spec.md`) |
-| Git | Independent repos, independent histories |
+| Git | Submodules — historiales independientes, un repo umbrella |
 | Language | Spanish or English, follow the developer's lead |
