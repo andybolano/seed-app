@@ -1,0 +1,7 @@
+[submodule "seed-frontend"]
+	path = seed-frontend
+	url = https://github.com/andybolano/seed-frontend.git
+
+[submodule "seed-backend"]
+	path = seed-backend
+	url = https://github.com/andybolano/seed-backend.git
